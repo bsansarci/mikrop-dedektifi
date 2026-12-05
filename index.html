@@ -218,7 +218,19 @@ svg g{transform-box:view-box}
 .a-hop .all{animation:h3All 1.6s}.a-hop .leg{animation:h3Leg 1.6s}.a-hop .leg2{animation:h3Leg2 1.6s}.a-hop .arm{animation:h3Arm 1.6s}.a-hop .shd{animation:h3Shd 1.6s}
 .a-land .all{animation:lnAll 1.6s cubic-bezier(.3,0,.3,1)}.a-land .fleg{animation:lnLeg 1.6s}.a-land .fleg2{animation:lnLeg2 1.6s}.a-land .tail{animation:tlC 1.6s}.a-land .head{animation:hdD 1.6s}.a-land .shd{animation:shd 1.6s reverse}
 .a-split svg{animation:spHide 1.6s}.a-split .body{animation:spB 1.6s}.a-split .arm{animation:armOut 1.6s}
-.a-swim .all{animation:swAll 1.6s ease-in-out}.a-swim .arm{animation:pad 1.6s}.a-swim .arm2{animation:pad2 1.6s}.a-swim .body{animation:flexB 1.6s}
+/* kolera: suda ok gibi fırlar, tek kamçısını kırbaç gibi şaklatır */
+.a-dart .all{animation:drAll 1.6s cubic-bezier(.3,0,.2,1)}.a-dart .arm{animation:pad 1.6s}.a-dart .arm2{animation:pad2 1.6s}.a-dart .body{animation:flexB 1.6s}.a-dart .seg{animation-duration:.18s;--amp:26deg}
+@keyframes drAll{0%,100%{transform:none}14%{transform:translateX(-12px) scale(1.12,.88) rotate(-8deg)}28%{transform:translateX(46px) scale(.86,1.1) rotate(6deg)}44%{transform:translateX(38px) rotate(-3deg)}58%{transform:translateX(42px) scale(1.08,.92)}74%{transform:translateX(-8px) scale(.92,1.06) rotate(-5deg)}88%{transform:translateX(3px) rotate(2deg)}}
+/* salmonella: koş ve takla at (run and tumble) */
+.a-tumble .all{animation:tbAll 1.6s cubic-bezier(.4,0,.2,1)}.a-tumble .seg{animation-duration:.22s;--amp:18deg}
+@keyframes tbAll{0%{transform:none}22%{transform:translateX(30px) rotate(5deg) scale(1.06,.94)}30%{transform:translateX(30px) rotate(120deg) scale(.9)}44%{transform:translateX(28px) rotate(380deg) scale(.9)}50%{transform:translateX(28px) rotate(360deg)}70%{transform:translateX(-26px) rotate(354deg) scale(1.06,.94)}78%{transform:translateX(-26px) rotate(420deg)}90%{transform:translateX(0) rotate(720deg)}100%{transform:rotate(720deg)}}
+/* kızamık: şişer, nefes verir, benekleri tek tek çıkar, halkalar havaya yayılır */
+.a-spread .all{animation:spAll 1.6s ease-in-out}.a-spread .arm{animation:spArm 1.6s}.a-spread .arm2{animation:spArm2 1.6s}.a-spread .leg{animation:brace 1.6s}.a-spread .leg2{animation:brace2 1.6s}
+.a-spread .sp{animation:spPop .5s cubic-bezier(.3,1.8,.5,1) both;animation-delay:calc(.35s + var(--i)*.07s)}
+@keyframes spAll{0%,100%{transform:none}25%{transform:scale(1.12,1.1) translateY(-4px)}38%{transform:scale(.9,.94)}46%{transform:scale(1.04,.98)}56%{transform:scale(.97,1.02)}}
+@keyframes spArm{0%,100%{transform:none}22%,30%{transform:rotate(calc(var(--s)*-20deg))}40%,80%{transform:rotate(calc(var(--s)*75deg))}}
+@keyframes spArm2{0%,100%{transform:none}40%,80%{transform:rotate(calc(var(--s)*-35deg))}}
+@keyframes spPop{0%{transform:scale(0)}100%{transform:none}}
 .a-wave .ball{animation:ballW .55s ease-in-out 2;animation-delay:calc(var(--i)*.11s)}.a-wave .leg{animation:tap 1.6s}.a-wave .leg2{animation:tap2 1.6s}.a-wave .legR,.a-wave .legR .leg2{animation-delay:.5s}
 .a-jiggle .body{animation:jig 1.2s}.a-jiggle .grape{animation:gw 1.2s;animation-delay:calc(var(--i)*.05s)}.a-jiggle .arm{animation:jz 1.6s}.a-jiggle .arm2{animation:jz2 1.6s}.a-jiggle .leg{animation:kb 1.6s}.a-jiggle .leg2{animation:kb2 1.6s}
 .a-yogurt .body{animation:bob2 1.6s}.a-yogurt .armR{animation:stir 1.6s}.a-yogurt .armR .arm2{animation:stir2 1.6s}.a-yogurt .armL{animation:hip 1.6s}.a-yogurt .armL .arm2{animation:hip2 1.6s}.a-yogurt .legR{animation:tap 1.6s}.a-yogurt .legR .leg2{animation:tap2 1.6s}
@@ -229,8 +241,8 @@ svg g{transform-box:view-box}
 .a-o2 .bead{animation:iw .7s ease-in-out 2;animation-delay:calc(var(--i)*.08s)}.a-o2 .leg{animation:tap 1.6s}.a-o2 .leg2{animation:tap2 1.6s}
 .ghost .arm{animation:wv .3s ease-in-out infinite alternate}.ghost .mO{opacity:1}.ghost .m0{opacity:0}
 @keyframes wv{from{transform:rotate(calc(var(--s)*-110deg))}to{transform:rotate(calc(var(--s)*-150deg))}}
-.fx{position:absolute;pointer-events:none;z-index:8;left:0;top:0;animation:fly var(--t,1s) ease-out forwards}
-@keyframes fly{from{transform:translate(0,0) scale(.6) rotate(0);opacity:1}to{transform:translate(var(--dx),var(--dy)) scale(var(--s,1)) rotate(var(--r,0deg));opacity:0}}
+.fx{position:absolute;pointer-events:none;z-index:8;left:0;top:0;animation:fly var(--t,1s) ease-out both}
+@keyframes fly{0%{transform:translate(0,0) scale(.6) rotate(0);opacity:0}8%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(var(--s,1)) rotate(var(--r,0deg));opacity:0}}
 .ghost{position:absolute;pointer-events:none;z-index:7;animation:var(--an) 1s cubic-bezier(.3,1.4,.5,1) forwards}
 @keyframes splitL{0%{transform:translateX(0)}40%,70%{transform:translateX(-30px) rotate(-8deg)}100%{transform:translateX(0)}}
 @keyframes splitR{0%{transform:translateX(0)}40%,70%{transform:translateX(30px) rotate(8deg)}100%{transform:translateX(0)}}
@@ -520,7 +532,7 @@ const M=[
 {id:"korona",ad:"Koronavirüs",tur:"Virüs",rol:"dusman",act:"spin",tag:"TAÇ!",tc:"#e2643a",
  der:"Dikenlerim taç gibi! Havalandırılan sınıflardan ve sabunlu ellerden hiç hoşlanmam.",
  bilgi:"Yüzeyindeki çıkıntılar taca benzediği için adını “taç” anlamına gelen corona sözcüğünden alır.",bulas:"Konuşurken, öksürürken ve hapşırırken çıkan damlacıklarla; kapalı ve havasız yerlerde daha kolay.",kal:["hava","el","dirsek","asi"],q:"Hangisinin adı “taç” anlamına gelir?"},
-{id:"kizamik",ad:"Kızamık Virüsü",tur:"Virüs",rol:"dusman",act:"pulse",tag:"BENEK!",tc:"#d94763",
+{id:"kizamik",ad:"Kızamık Virüsü",tur:"Virüs",rol:"dusman",act:"spread",tag:"BENEK!",tc:"#d94763",
  der:"En hızlı bulaşanlardan biriyim! Ama aşılı çocuklara hiç yaklaşamam.",
  bilgi:"Ateş ve vücutta kırmızı benekler yapar. Bilinen en bulaşıcı virüslerden biridir.",bulas:"Havadan. Hasta biri öksürdükten sonra bile bir süre havada kalabilir.",kal:["asi","hava"],q:"Hangisi bilinen en bulaşıcı virüslerden biridir?"},
 {id:"suc",ad:"Su Çiçeği",tur:"Virüs",rol:"dusman",act:"scratch",tag:"KAŞINTI!",tc:"#e07a4f",
@@ -538,10 +550,10 @@ const M=[
 {id:"ecoli",ad:"E. coli",tur:"Bakteri",rol:"durum",act:"split",tag:"BÖLÜN!",tc:"#3da84e",
  der:"Çoğumuz bağırsağında sana vitamin yaparız! Yaramaz kuzenlerim ise yıkanmamış sebzeleri sever.",
  bilgi:"Bağırsağımızda yaşar ve çoğu türü zararsızdır, hatta K vitamini yapımına yardım eder. Bazı türleri ise ağır ishal yapar. İkiye bölünerek çoğalır.",bulas:"Zararlı türleri az pişmiş etten ve yıkanmamış sebzelerden.",kal:["pisir","el"],q:"Hangisi bağırsağımızda yaşar ve çoğu türü zararsızdır?"},
-{id:"salmonella",ad:"Salmonella",tur:"Bakteri",rol:"dusman",act:"swim",tag:"VIZIRT!",tc:"#e88a1f",
+{id:"salmonella",ad:"Salmonella",tur:"Bakteri",rol:"dusman",act:"tumble",tag:"VIZIRT!",tc:"#e88a1f",
  der:"Çiğ yumurta ve az pişmiş tavuk benim saklambaç yerim. İyi pişen yemekte saklanamam!",
  bilgi:"Her yanındaki ince kamçılarla yüzer. Mide bulantısı ve ishal yapar.",bulas:"Çiğ ya da az pişmiş yumurta ve tavuktan, onlara değen ellerden.",kal:["pisir","el"],q:"Hangisi çiğ yumurtada ve tavukta bulunabilir?"},
-{id:"kolera",ad:"Kolera",tur:"Bakteri",rol:"dusman",act:"swim",tag:"VIZZ!",tc:"#3a6fd0",
+{id:"kolera",ad:"Kolera",tur:"Bakteri",rol:"dusman",act:"dart",tag:"VIZZ!",tc:"#3a6fd0",
  der:"Kuyruğumla kirli suda yüzerim. Temiz su içersen beni hiç görmezsin!",
  bilgi:"Virgül şeklindedir ve tek kamçısıyla suda hızla yüzer. Şiddetli ishal yapar.",bulas:"Kirli içme suyundan ve bu suyla yıkanmış yiyeceklerden.",kal:["su","el"],q:"Hangisi virgül şeklindedir ve kirli suyla bulaşır?"},
 {id:"strep",ad:"Streptokok",tur:"Bakteri",rol:"dusman",act:"wave",tag:"ZİNCİR!",tc:"#d9364a",
@@ -684,7 +696,7 @@ korona(m){const c="#8cc63f",cx=70,cy=72;return L(1,60,98,c,15,14)+L(-1,80,98,c,1
   `<g class="spk" style="transform-origin:70px 72px">${ring(14,(co,si,a)=>{const x2=cx+co*43,y2=cy+si*43;return`<line x1="${cx+co*28}" y1="${cy+si*28}" x2="${cx+co*40}" y2="${cy+si*40}" stroke="${OL}" stroke-width="4.5" stroke-linecap="round"/><line x1="${cx+co*28}" y1="${cy+si*28}" x2="${cx+co*40}" y2="${cy+si*40}" stroke="#d6e9a8" stroke-width="1.6"/><ellipse cx="${x2}" cy="${y2}" rx="7.5" ry="5.5" transform="rotate(${a*57.3+90} ${x2} ${y2})" fill="#f0703c" stroke="${OL}" stroke-width="2.2"/>`},.1)}</g>`+
   AR(1,44,82,c)+AR(-1,96,82,c)+B(C(cx,cy,31),c,cx,cy,31,31)+ring(9,(co,si,a,i)=>`<circle cx="${cx+co*(i%2?12:21)}" cy="${cy+si*(i%2?12:21)}" r="2.8" fill="#5f9a24" opacity=".6"/>`,.5)+fc(70,76,1,m.rol))},
 kizamik(m){const c="#ec6c84",cx=70,cy=72;return L(1,58,100,c,15,14)+L(-1,82,100,c,15,14)+BD(70,104,AR(1,44,84,c)+AR(-1,96,84,c)+
-  B(blob(cx,cy,32,24,2),c,cx,cy,33,33)+`<g class="spots" style="transform-origin:70px 74px">${[[52,58],[86,56],[46,84],[94,86],[60,98],[82,100],[70,48],[38,70],[102,70]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4.2" fill="#c42f50" stroke="${OL}" stroke-width="1.2"/>`).join("")}</g>`+fc(70,76,1,m.rol))},
+  B(blob(cx,cy,32,24,2),c,cx,cy,33,33)+`<g class="spots" style="transform-origin:70px 74px">${[[52,58],[86,56],[46,84],[94,86],[60,98],[82,100],[70,48],[38,70],[102,70]].map(([x,y],i)=>`<circle class="sp" style="--i:${i};transform-origin:${x}px ${y}px" cx="${x}" cy="${y}" r="4.2" fill="#c42f50" stroke="${OL}" stroke-width="1.2"/>`).join("")}</g>`+fc(70,76,1,m.rol))},
 suc(m){const c="#f6ab82";return L(1,58,104,c,13,12)+L(-1,82,104,c,13,12)+BD(70,110,AR(1,42,84,c)+AR(-1,98,80,c)+
   B(E(70,74,32,36),c,70,74,32,36)+`<g class="spots" style="transform-origin:70px 74px">${[[50,56],[88,62],[46,92],[92,94],[70,102],[62,44]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${i%2?5:6.2}" fill="#fff4d6" stroke="#c9663f" stroke-width="2"/><circle cx="${x-1.8}" cy="${y-2}" r="1.6" fill="#fff"/>`).join("")}</g>`+fc(70,78,1,m.rol))},
 rota(m){const c="#8a5cd6",cx=70,cy=70;return L(1,58,102,c,13,12)+L(-1,82,102,c,13,12)+BD(70,108,AR(1,38,78,c)+AR(-1,102,78,c)+
@@ -729,7 +741,7 @@ sitma(m){const c="#8b45c9";return L(1,60,100,c,15,14)+L(-1,80,100,c,15,14)+BD(70
 siyano(m){const c="#45c463",Pp=[[18,110],[28,90],[42,74],[62,64],[84,62],[102,70],[116,86],[124,106]];return L(1,18,120,c,7,6)+L(-1,124,116,c,7,6)+
   Pp.map(([x,y],i)=>`<g class="bead" style="--i:${i};transform-origin:${x}px ${y+12}px">${B(C(x,y,i===3?17:i===5?14:11.5),i===5?"#d9f5c5":c,x,y,13,13)}${i===3?fc(62,65,.8,m.rol):""}</g>`).join("")}
 };
-const ORG={rota:"70px 72px",kolera:"70px 112px"};
+const ORG={rota:"70px 72px",kolera:"70px 112px",salmonella:"70px 78px"};
 function draw(m,d){UID=UID%100000;return`<svg viewBox="0 0 140 150" aria-hidden="true" style="--d:${d||0}s"><ellipse class="shd" cx="70" cy="140" rx="36" ry="5" fill="#252a4a" opacity=".1" style="transform-origin:70px 140px"/><g class="all" style="transform-origin:${ORG[m.id]||"70px 140px"}">${ART[m.id](m)}</g></svg>`}
 
 /* kalkan simgeleri */
@@ -812,7 +824,7 @@ const BADGES=[
 let AC=null;
 function beep(f=520,t=.12,type="sine",when=0,vol=.1){if(!S.talk)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain(),n=AC.currentTime+when;o.type=type;o.frequency.setValueAtTime(f,n);o.frequency.exponentialRampToValueAtTime(f*1.5,n+t);g.gain.setValueAtTime(vol,n);g.gain.exponentialRampToValueAtTime(.001,n+t);o.connect(g).connect(AC.destination);o.start(n);o.stop(n+t+.02)}catch(e){}}
 const jingle=()=>[523,659,784,1047].forEach((f,i)=>beep(f,.14,"triangle",i*.1));
-const SFX={sneeze:()=>{beep(900,.05,"square");beep(300,.25,"sawtooth",.12)},spin:()=>[400,500,600,700].forEach((f,i)=>beep(f,.08,"triangle",i*.08)),pulse:()=>[0,1,2,3].forEach(i=>beep(700,.05,"square",i*.14)),scratch:()=>[0,1,2,3,4].forEach(i=>beep(200+i*30,.04,"sawtooth",i*.1,.06)),roll:()=>beep(200,.9,"sawtooth",0,.05),hop:()=>[0,1,2].forEach(i=>beep(400,.12,"sine",i*.3)),land:()=>{beep(800,.4,"sine");beep(120,.2,"square",.6)},split:()=>{beep(300,.1);beep(600,.12,"sine",.25)},swim:()=>[0,1,2,3].forEach(i=>beep(500+i*80,.07,"triangle",i*.15)),wave:()=>[523,587,659,698,784].forEach((f,i)=>beep(f,.1,"sine",i*.1)),jiggle:()=>beep(250,.4,"sine"),yogurt:()=>beep(660,.2,"triangle"),bud:()=>[0,1].forEach(i=>beep(350,.15,"sine",i*.3)),spore:()=>[0,1,2].forEach(i=>beep(900+i*100,.05,"triangle",i*.12)),stretch:()=>beep(200,.8,"sine",0,.06),buzz:()=>beep(420,1,"sawtooth",0,.04),o2:()=>[0,1,2].forEach(i=>beep(700+i*150,.08,"sine",i*.2))};
+const SFX={spread:()=>{beep(260,.35,"sine");[0,1,2].forEach(i=>beep(520+i*120,.12,"triangle",.4+i*.15))},tumble:()=>{beep(500,.12,"triangle");beep(300,.3,"sawtooth",.35,.05);beep(600,.12,"triangle",.95)},dart:()=>{beep(180,.15,"sine");beep(900,.18,"triangle",.25);[0,1,2].forEach(i=>beep(1200,.04,"sine",.5+i*.08,.05))},sneeze:()=>{beep(900,.05,"square");beep(300,.25,"sawtooth",.12)},spin:()=>[400,500,600,700].forEach((f,i)=>beep(f,.08,"triangle",i*.08)),pulse:()=>[0,1,2,3].forEach(i=>beep(700,.05,"square",i*.14)),scratch:()=>[0,1,2,3,4].forEach(i=>beep(200+i*30,.04,"sawtooth",i*.1,.06)),roll:()=>beep(200,.9,"sawtooth",0,.05),hop:()=>[0,1,2].forEach(i=>beep(400,.12,"sine",i*.3)),land:()=>{beep(800,.4,"sine");beep(120,.2,"square",.6)},split:()=>{beep(300,.1);beep(600,.12,"sine",.25)},swim:()=>[0,1,2,3].forEach(i=>beep(500+i*80,.07,"triangle",i*.15)),wave:()=>[523,587,659,698,784].forEach((f,i)=>beep(f,.1,"sine",i*.1)),jiggle:()=>beep(250,.4,"sine"),yogurt:()=>beep(660,.2,"triangle"),bud:()=>[0,1].forEach(i=>beep(350,.15,"sine",i*.3)),spore:()=>[0,1,2].forEach(i=>beep(900+i*100,.05,"triangle",i*.12)),stretch:()=>beep(200,.8,"sine",0,.06),buzz:()=>beep(420,1,"sawtooth",0,.04),o2:()=>[0,1,2].forEach(i=>beep(700+i*150,.08,"sine",i*.2))};
 /* ---- Seslendirme: önce hazır ses dosyası, yoksa cihazdaki en iyi Türkçe kadın sesi ---- */
 const HAS_AUDIO=false; /* audio/ klasöründe üretilmiş mp3 dosyaları eklenince true yapılır */
 const MALE=/tolga|ahmet|cem\b|erkek|\bmale\b|fettah|fahrettin/i;
@@ -891,7 +903,14 @@ function effects(m,el){
   if(a==="scratch"||a==="pulse")for(let i=0;i<5;i++)fx(BUBL(14),cx+R(-30,30),cy+R(-20,30),{dx:R(-20,20),dy:R(-40,-20),t:1,delay:i*.12});
   if(a==="hop")for(let i=0;i<4;i++)fx(`<div style="width:46px">${draw(m)}</div>`,cx-23,cy-10,{dx:R(-90,90),dy:R(-70,10),t:1.4,s:.5,r:R(-90,90),delay:.2+i*.15});
   if(a==="land")for(let i=0;i<6;i++)fx(`<span style="display:block;width:10px;height:10px;border-radius:50%;background:#c9bfa8"></span>`,cx,r.y+r.h*.78,{dx:R(-50,50),dy:R(-10,6),t:.7,delay:.65});
-  if(a==="swim")for(let i=0;i<6;i++)fx(BUBL(10),cx-20,cy+10,{dx:R(-60,-20),dy:R(-50,-10),t:1.1,delay:i*.15});
+  if(a==="dart"){for(let i=0;i<3;i++)fx(`<span style="display:block;width:34px;height:12px;border:3px solid #5ec8ff;border-radius:50%"></span>`,cx-24+i*16,r.y+r.h*.78,{dx:0,dy:0,s:3.2,t:.9,delay:.4+i*.14});
+    for(let i=0;i<8;i++)fx(DROP("#7fd0ff"),cx+30,cy+10,{dx:R(-20,40),dy:R(-60,-20),t:.8,delay:.42+i*.03});
+    for(let i=0;i<4;i++)fx(`<span style="display:block;width:22px;height:3px;border-radius:2px;background:${OL};opacity:.45"></span>`,cx-30,cy+R(-15,20),{dx:-50,dy:0,t:.5,delay:.42+i*.06})}
+  if(a==="tumble"){for(let i=0;i<4;i++)fx(`<span style="display:block;width:20px;height:3px;border-radius:2px;background:${OL};opacity:.45"></span>`,cx-36,cy+R(-15,20),{dx:-40,dy:0,t:.45,delay:.05+i*.06});
+    fx(`<b style="font:800 18px 'Baloo 2';color:${OL};white-space:nowrap">takla!</b>`,cx+10,cy-60,{dx:0,dy:-18,t:.9,delay:.5});
+    for(let i=0;i<4;i++)fx(`<span style="display:block;width:20px;height:3px;border-radius:2px;background:${OL};opacity:.45"></span>`,cx+20,cy+R(-15,20),{dx:40,dy:0,t:.45,delay:.85+i*.06})}
+  if(a==="spread"){for(let i=0;i<3;i++)fx(`<span style="display:block;width:60px;height:60px;margin:-30px 0 0 -30px;border:3px dashed #ec6c84;border-radius:50%"></span>`,cx,cy+8,{dx:0,dy:0,s:3,t:1,delay:.55+i*.22});
+    for(let i=0;i<10;i++){const an=Math.random()*6.283;fx(`<span style="display:block;width:6px;height:6px;border-radius:50%;background:#ec6c84"></span>`,cx,cy+8,{dx:Math.cos(an)*R(60,110),dy:Math.sin(an)*R(40,80)-20,t:1.2,delay:.55+i*.04})}}
   if(a==="yogurt")for(let i=0;i<5;i++)fx(DROP("#fffaf0"),cx+30,cy-20,{dx:R(-30,30),dy:R(-40,-10),t:1,delay:i*.15});
   if(a==="bud")for(let i=0;i<6;i++)fx(BUBL(16,"CO₂"),cx+R(-20,30),cy-10,{dx:R(-30,30),dy:R(-90,-50),t:1.6,delay:i*.18});
   if(a==="o2")for(let i=0;i<6;i++)fx(BUBL(18,"O₂"),cx+R(-40,40),cy,{dx:R(-20,20),dy:R(-100,-60),t:1.8,delay:i*.18});
